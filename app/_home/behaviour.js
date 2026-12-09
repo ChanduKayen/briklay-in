@@ -98,6 +98,16 @@ export function startHome() {
     hpin.style.height = vh + dist + 'px';
   }
 
+  /* ---- "More" card morphs into the WhatsApp prompt once it is in view ---- */
+  const morecard = $('morecard');
+  if (morecard) {
+    const mio = new IntersectionObserver((es) => es.forEach((e) => {
+      morecard.classList.toggle('ask', e.isIntersecting && e.intersectionRatio > 0.75);
+    }), { threshold: [0, 0.75, 1] });
+    mio.observe(morecard);
+    cleanups.push(() => mio.disconnect());
+  }
+
   /* ---- estimator ---- */
   const RATES = { stilt: 2000, part: 2100, none: 2200 }, NAMES = { stilt: 'stilt', part: 'part stilt', none: 'no stilt' };
   const COVER = 0.6933;
