@@ -10,13 +10,20 @@ export function startHome() {
   let vh = innerHeight, vw = innerWidth;
 
   /* ---- reveal on scroll ---- */
-  pg.querySelectorAll('.grid3').forEach((g) => g.querySelectorAll('.pcard').forEach((c, i) => c.style.setProperty('--d', i * 0.1 + 's')));
+  pg.querySelectorAll('.grid3').forEach((g) => g.querySelectorAll('.pcard, .tcard').forEach((c, i) => c.style.setProperty('--d', i * 0.1 + 's')));
   pg.querySelectorAll('.cmp-r').forEach((r, i) => r.style.setProperty('--d', i * 0.09 + 's'));
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   pg.querySelectorAll('.rv, .cmp').forEach((el) => io.observe(el));
   cleanups.push(() => io.disconnect());
+
+  /* ---- pillar cards: a soft light follows the pointer ---- */
+  pg.querySelectorAll('.tcard').forEach((c) => on(c, 'pointermove', (e) => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', e.clientX - r.left + 'px');
+    c.style.setProperty('--my', e.clientY - r.top + 'px');
+  }));
 
   /* ---- hero entrance ---- */
   const hero = $('hero');
