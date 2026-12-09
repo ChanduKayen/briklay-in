@@ -319,3 +319,24 @@ html:has(.pg),body:has(.pg){background:#f7f5f0;scroll-behavior:smooth}
 .pg .foot .brand.big svg{width:240px;height:auto}
 .pg .av{background:#8A3324;color:#F3EDE3}.pg .av svg{width:14px;height:17px}
 .pg .pill-fab>svg{width:15px;height:18px;color:#8A3324}
+/* v2: pillars as soft watercolour washes that sit in the paper page */
+.pg .tcard{--c0:#f5f7f6;--c1:#eaf1f3;--c2:#d3e3ea;--ac:#e2ab52;--tk:#476a80;color:var(--ink);border:1px solid rgba(124,132,128,.2);background:radial-gradient(120% 75% at 88% 0%,var(--c2),transparent 62%),linear-gradient(172deg,var(--c1),var(--c0));box-shadow:0 16px 36px -20px rgba(16,32,29,.22)}
+.pg .tcard.t2{--c0:#f4f7f2;--c1:#e8f1e9;--c2:#cde2d3;--ac:#2f4f43;--tk:#2f4f43}
+.pg .tcard.t3{--c0:#f9f5ef;--c1:#f6ece1;--c2:#f0d8c3;--ac:#c06f48;--tk:#9a5131}
+.pg .tcard::before{background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.75),transparent 70%)}
+.pg .tcard.in:hover{box-shadow:0 26px 48px -22px rgba(16,32,29,.28)}
+.pg .tart svg{stroke:rgba(16,32,29,.74)}
+.pg .tart text{fill:rgba(16,32,29,.58)}
+.pg .tart .us-t{fill:var(--tk)}
+.pg .tart .typ{stroke:rgba(16,32,29,.38)}
+.pg .tart .dim path{stroke:rgba(16,32,29,.32)}
+.pg .tart .stars,.pg .t1 .tart svg>path.fi{display:none}
+.pg .t2 .tart path[stroke="#10201d"]{stroke:#cfe8d6}
+.pg .tbody .k{color:var(--tk)}
+.pg .tbody p{color:var(--body)}
+.pg .tbody li{border-color:rgba(16,32,29,.13);color:var(--ink);background:rgba(255,255,255,.6)}
+.pg .wm{color:var(--ink);opacity:.045}
+/* logo in page ink */
+.pg .brand{color:var(--ink)}
+.pg .av{background:var(--ink);color:var(--sage)}
+.pg .pill-fab>svg{color:var(--ink)}
