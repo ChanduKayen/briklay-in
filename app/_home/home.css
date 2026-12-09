@@ -312,3 +312,10 @@ html:has(.pg),body:has(.pg){background:#f7f5f0;scroll-behavior:smooth}
 .pg .tbody li{font-size:12px;padding:6px 11px;border-radius:99px;border:1px solid rgba(244,241,234,.2);color:rgba(244,241,234,.85);background:rgba(244,241,234,.05)}
 .pg .wm{position:absolute;right:14px;bottom:-34px;font-size:150px;line-height:1;letter-spacing:-.05em;color:#fff;opacity:.045;z-index:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.pg .dr{stroke-dashoffset:0}.pg .fi{opacity:1}}
+/* brand lockup (red oxide; lime on dark) */
+.pg .brand{color:#8A3324}
+.pg .brand svg{width:auto;height:31px;aspect-ratio:880/272}
+.pg .foot .brand{color:#F3EDE3}
+.pg .foot .brand.big svg{width:240px;height:auto}
+.pg .av{background:#8A3324;color:#F3EDE3}.pg .av svg{width:14px;height:17px}
+.pg .pill-fab>svg{width:15px;height:18px;color:#8A3324}
