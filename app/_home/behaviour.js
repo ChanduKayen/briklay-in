@@ -89,10 +89,34 @@ export function startHome() {
   const hpin = $('hpin'), htrack = $('htrack'), hbar = $('hbar');
   let dist = 0, pinned = false;
   const cardImgs = [...pg.querySelectorAll('.card img')];
+  const cards = [...htrack.querySelectorAll('.card')], dots2 = $('dots2'), swipe = $('swipe');
+  dots2.innerHTML = cards.map(() => '<i></i>').join('');
+  const dotEls = [...dots2.children];
+  dotEls.forEach((d, i) => on(d, 'click', () => {
+    const c = cards[i];
+    htrack.scrollTo({ left: c.offsetLeft - (htrack.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' });
+  }));
+  let nraf = 0;
+  function updateNative() {
+    if (pinned) return;
+    const mid = htrack.scrollLeft + htrack.clientWidth / 2;
+    let best = 0, bd = 1e9;
+    cards.forEach((c, i) => {
+      const cx = c.offsetLeft + c.offsetWidth / 2, d = Math.abs(cx - mid);
+      c.style.setProperty('--a', clamp(1 - d / (c.offsetWidth * 1.15)).toFixed(3));
+      const img = c.querySelector('img');
+      if (img) img.style.transform = 'translate3d(' + clamp(-(cx - mid) / c.offsetWidth * 26, -22, 22).toFixed(1) + 'px,0,0)';
+      if (d < bd) { bd = d; best = i; }
+    });
+    dotEls.forEach((d, i) => d.classList.toggle('on', i === best));
+    if (htrack.scrollLeft > 24) swipe.classList.add('gone');
+  }
+  on(htrack, 'scroll', () => { if (!nraf) nraf = requestAnimationFrame(() => { nraf = 0; updateNative(); }); }, { passive: true });
   function layoutGallery() {
     pinned = vw >= 900 && matchMedia('(hover:hover)').matches && !calm;
     hpin.classList.toggle('native', !pinned);
-    if (!pinned) { hpin.style.height = ''; htrack.style.transform = ''; return; }
+    if (!pinned) { hpin.style.height = ''; htrack.style.transform = ''; updateNative(); return; }
+    cards.forEach((c) => { c.style.removeProperty('--a'); });
     const pad = parseFloat(getComputedStyle(htrack).paddingLeft) || 0;
     dist = Math.max(0, htrack.scrollWidth - vw + pad * 0.4);
     hpin.style.height = vh + dist + 'px';
@@ -239,7 +263,8 @@ export function startHome() {
 
     // floating pill
     const cr = cost.getBoundingClientRect(), fr = foot.getBoundingClientRect();
-    const hide = y < vh * 1.4 || (cr.top < vh * 0.85 && cr.bottom > vh * 0.15) || fr.top < vh * 0.95;
+    const gr = hpin.getBoundingClientRect();
+    const hide = y < vh * 1.4 || (gr.top < vh * 0.7 && gr.bottom > vh * 0.3) || (cr.top < vh * 0.85 && cr.bottom > vh * 0.15) || fr.top < vh * 0.95;
     fab.classList.toggle('show', !hide);
   }
   const tick = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };

@@ -262,3 +262,17 @@ html:has(.pg),body:has(.pg){background:#f7f5f0;scroll-behavior:smooth}
 .pg .more:hover .go2 svg{transform:translate(2px,-2px)}
 .pg .card .mph>span{font-size:inherit;color:var(--ink)}.pg .card .mph>.m-b{color:#fff}.pg .card .m-a em{color:var(--body)}
 .pg .card .m-b b{color:#fff;font-weight:400}.pg .card .m-a b{font-weight:400}.pg .card .go2{color:var(--ink);font-size:14px}
+/* mobile / touch carousel */
+.pg .dots2,.pg .swipe{display:none}
+.pg .hpin.native .htrack{position:relative;padding-inline:calc((100vw - min(420px,78vw))/2);gap:14px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;padding-block:6px 4px}
+.pg .hpin.native .card{scroll-snap-stop:always;transform:scale(calc(.9 + .1*var(--a,1)));opacity:calc(.5 + .5*var(--a,1));transform-origin:50% 60%;will-change:transform,opacity}
+.pg .hpin.native .card .ph{box-shadow:0 18px 40px rgba(16,32,29,calc(.04 + .14*var(--a,1)))}
+.pg .hpin.native .card figcaption{opacity:var(--a,1)}
+.pg .hpin.native .dots2{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:18px}
+.pg .dots2 i{width:7px;height:7px;border-radius:99px;background:rgba(124,132,128,.4);transition:width .35s var(--ease),background .3s;cursor:pointer;position:relative}
+.pg .dots2 i::after{content:"";position:absolute;inset:-12px -4px}
+.pg .dots2 i.on{width:24px;background:var(--ink)}
+.pg .hpin.native .swipe{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--ui);transition:opacity .4s}
+.pg .swipe svg{width:13px;height:13px;transform:rotate(45deg);animation:nudge 1.4s var(--firm) infinite}
+.pg .swipe.gone{opacity:0}
+@keyframes nudge{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(3px,3px)}}
