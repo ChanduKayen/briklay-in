@@ -1,0 +1,116 @@
+/* Ramp estimator styles.
+   Ported from the Briklay Ramp Calculator page and scoped under .rp so
+   nothing leaks into the rest of the site. Light theme only, by choice. */
+
+body:has(.rp){background:#F3EDE3;color:#26292C}
+
+.rp{
+  color-scheme:light;
+  --bg:#F3EDE3;--card:#FBF8F2;--ink:#26292C;--soft:#6B6A66;--line:#DED6C8;--ox:#8A3324;--stone:#CFC3AD;--earth:#E6DDCD;--wall:#F8F3EA;--road:#5F6063;--car:#55687A;--ok:#2F5F7A;--warn:#93620C;
+  --display:Fraunces,Georgia,"Times New Roman",serif;--body:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:600;font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;min-height:100dvh;flex:1;
+
+  & *{box-sizing:border-box;margin:0;padding:0}
+  & main{max-width:520px;margin:0 auto;padding:20px 16px 0;display:flex;flex-direction:column;gap:16px}
+  & h1,& h2,& .num{font-family:var(--display);font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+  & .eyebrow{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--ox)}
+  & .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px}
+  & button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  & :focus-visible{outline:2px solid var(--ox);outline-offset:2px}
+  & .sv .ink{fill:var(--ink)}& .sv .ox{fill:var(--ox)}& .sv .stone{fill:var(--stone)}& .sv .earth{fill:var(--earth)}& .sv .road{fill:var(--road)}& .sv .car{fill:var(--car)}& .sv .glass{fill:var(--card)}
+  & .sv .wall{fill:var(--wall);stroke:var(--ink);stroke-width:1.5}& .sv .slab{fill:var(--stone);stroke:var(--ink);stroke-width:1.5}
+  & .sv .ln{stroke:var(--ink);fill:none}& .sv .lno{stroke:var(--ox);fill:none}
+  & .sv text{font-family:var(--body);font-weight:800}& .sv .ti{fill:var(--ink)}& .sv .to{fill:var(--ox)}& .sv .ts{fill:var(--soft)}& .sv .tw{fill:#fff}
+
+  /* header: the brand links back to the Briklay home page */
+  & header{display:flex;align-items:center;gap:10px}
+  & .home{display:flex;align-items:center;gap:10px;text-decoration:none;border-radius:10px}
+  & header img{height:36px;width:auto}
+  & header b{font-family:var(--display);font-weight:600;font-size:25px;color:var(--ox);letter-spacing:-.01em}
+  & header .eyebrow{margin-left:auto}
+  & h1{font-size:30px;line-height:1.12}
+  & h1 em{font-style:normal;color:var(--ox)}
+  & .lede{color:var(--soft);font-size:16px;margin-top:8px}
+
+  & .step{display:flex;align-items:center;gap:10px}
+  & .step i{font-style:normal;font-family:var(--body);font-size:14px;font-weight:800;color:var(--card);background:var(--ox);width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+  & .step h2{font-size:21px}
+  & .lab{font-size:15px;font-weight:700;color:var(--soft)}
+  & .roads{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  & .roadb{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0;min-height:96px}
+  & .roadb svg{width:100%;max-width:88px;height:24px}
+  & .roadb b{font-size:14.5px;font-weight:800;line-height:1.2}
+  & .roadb[aria-checked="true"]{border-color:var(--ox);background:#fff}
+  & .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  & .chip{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:0;height:48px;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
+  & .chip small{font-size:11px;font-weight:700;color:inherit;opacity:.7;margin-left:2px}
+  & .chip[aria-checked="true"]{background:var(--ox);border-color:var(--ox);color:#fff}
+
+  & .fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+  & .stp{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+  & .stp:focus-within{border-color:var(--ox)}
+  & .stp button{height:52px;border:0;background:transparent;font-size:28px;font-weight:700;color:var(--ox);line-height:1}
+  & .stp button:active{background:var(--line)}
+  & .stp label{display:flex;align-items:baseline;justify-content:center;gap:5px;min-width:0}
+  & .stp input{width:3.2ch;min-width:0;font:inherit;font-weight:800;font-size:24px;color:var(--ink);background:transparent;border:0;text-align:right;font-variant-numeric:tabular-nums;outline:none;-moz-appearance:textfield;appearance:textfield;padding:0}
+  & .stp input::-webkit-outer-spin-button,& .stp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  & .stp span{color:var(--soft);font-weight:700;font-size:15px}
+  & .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  & .hint{font-size:14px;color:var(--soft)}
+  & .hint b{color:var(--ink)}
+
+  & .num{font-size:60px;line-height:.95;color:var(--ox);white-space:nowrap}
+  & .sub{font-size:15px;color:var(--soft);margin-top:4px}
+  & .bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line)}
+  & .bar i{display:block;height:100%}
+  & .bar .a{background:var(--road)}& .bar .b{background:var(--ox)}
+  & .key{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px;color:var(--soft)}
+  & .key span{display:flex;flex-direction:column}
+  & .key b{color:var(--ink);font-size:17px;font-weight:800}
+  & .key .ka b::before,& .key .kb b::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px}
+  & .key .ka b::before{background:var(--road)}& .key .kb b::before{background:var(--ox)}
+  & input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:transparent;touch-action:pan-y}
+  & input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--ox) var(--f,40%),var(--line) var(--f,40%))}
+  & input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:var(--line)}
+  & input[type=range]::-moz-range-progress{height:10px;border-radius:5px;background:var(--ox)}
+  & input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;border-radius:50%;background:#fff;border:3px solid var(--ox);margin-top:-14px;box-shadow:0 4px 10px rgba(70,45,25,.25)}
+  & input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:#fff;border:3px solid var(--ox)}
+  & .rowb{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  & .link{background:none;border:0;color:var(--ox);font-weight:800;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:8px 0}
+  & .link[hidden]{display:none}
+
+  & .verdict b{display:block;font-family:var(--display);font-size:24px;font-weight:600;line-height:1.15;color:var(--ox)}
+  & .verdict p{font-size:16px;margin-top:4px}
+  & #viewWrap{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 4px 2px}
+  & #view{display:block;width:100%;height:auto}
+  & .opts{display:flex;flex-direction:column;gap:8px}
+  & .opt{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:10px 12px;min-height:84px}
+  & .opt[aria-checked="true"]{border-color:var(--ox);background:#fff}
+  & .opt svg{width:96px;height:56px;display:block}
+  & .opt h3{font-size:16.5px;font-weight:800;line-height:1.2}
+  & .opt p{font-size:14px;color:var(--soft);font-weight:600;margin-top:2px}
+  & .pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:5px}
+  & .pill{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:3px 9px;border:1.5px solid currentColor}
+  & .pill.ok{color:var(--ok)}& .pill.care{color:var(--warn)}& .pill.no{color:var(--soft)}& .pill.best{color:#fff;background:var(--ox);border-color:var(--ox)}
+
+  & .how{font-size:14px;color:var(--soft);display:flex;flex-direction:column;gap:8px;padding:0 2px}
+  & .how ul{display:flex;flex-direction:column;gap:5px;padding-left:18px}
+  & .cta{display:block;background:var(--ox);color:#fff;text-decoration:none;text-align:center;font-weight:800;font-size:17px;padding:17px 14px;border-radius:16px}
+  & .tel{text-align:center;font-size:14px;color:var(--soft)}
+  & .tel b{color:var(--ink)}
+
+  /* bottom: back to the Briklay home page */
+  & .visit{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;padding:15px 14px;border:2px solid var(--ink);border-radius:16px;color:var(--ink);text-decoration:none;font-weight:800;font-size:16px;transition:background .18s,color .18s}
+  & .visit img{height:22px;width:auto}
+  & .visit:hover{background:var(--ink);color:#fff}
+  & .visit:hover img{filter:brightness(0) invert(1)}
+  & .visit span{font-size:18px;line-height:1}
+
+  & #dock{position:sticky;bottom:0;margin:4px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center}
+  & #dock div{display:flex;flex-direction:column;min-width:0}
+  & #dock small{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#C9C3B8}
+  & #dock b{font-family:var(--display);font-weight:600;font-size:23px;line-height:1.1;white-space:nowrap}
+  & #dock button{background:var(--ox);border:0;color:#fff;font-weight:800;font-size:14px;border-radius:12px;height:44px;padding:0 14px}
+}
+
+@media (prefers-reduced-motion:reduce){.rp *,.rp *::before,.rp *::after{animation:none!important;transition:none!important}}

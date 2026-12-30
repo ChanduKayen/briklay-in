@@ -227,7 +227,7 @@ html:has(.pg),body:has(.pg){background:#f7f5f0;scroll-behavior:smooth}
 .pg .closing h2{font-size:clamp(40px,7vw,68px);line-height:1.04;letter-spacing:-.03em}
 .pg .closing p{margin:22px 0 30px;font-size:15px;line-height:24px;color:#a9a49e;max-width:400px}
 .pg .tel{margin-top:20px;font-size:14px;color:#a9a49e}.pg .tel b{color:var(--paper);font-weight:500}
-.pg .fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;padding-top:56px;border-top:1px solid #24221e}
+.pg .fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-top:56px;border-top:1px solid #24221e}
 @media(max-width:720px){.pg .fgrid{grid-template-columns:1fr 1fr}.pg .fgrid>div:first-child{grid-column:1/-1}}
 .pg .foot .brand span{font-size:30px}.pg .foot .brand svg{width:24px;height:22px}
 .pg .fgrid p{margin-top:16px;font-size:13px;line-height:20px;color:#a9a49e;max-width:280px}
